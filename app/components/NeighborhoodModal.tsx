@@ -230,7 +230,7 @@ export default function NeighborhoodModal({ isOpen, onClose }: NeighborhoodModal
                                 <div className="flex items-center justify-between">
                                     <div className="flex flex-col">
                                         <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                                            Check out work in your neighbourhood
+                                            Check out work in your neighborhood
                                         </h2>
                                     </div>
                                     <button
@@ -251,7 +251,7 @@ export default function NeighborhoodModal({ isOpen, onClose }: NeighborhoodModal
                                             type="text"
                                             value={searchQuery}
                                             onChange={handleSearchChange}
-                                            placeholder="ADDRESS, NEIGHBOURHOOD"
+                                            placeholder="ADDRESS, NEIGHBORHOOD"
                                             className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-[#65C142] focus:ring-1 focus:ring-[#65C142]/30 transition-all font-medium uppercase tracking-wider"
                                         />
                                         {searchQuery && (
