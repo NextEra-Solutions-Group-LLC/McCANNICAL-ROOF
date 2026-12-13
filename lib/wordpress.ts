@@ -102,10 +102,11 @@ export function decodeHtmlEntities(text: string): string {
     .replace(/&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, " ")
+    .replace(/&nbsp;|&#160;|\u00a0/gi, " ")
     .replace(/&#(\d+);/g, (_, dec) => {
       try {
-        return String.fromCharCode(Number(dec));
+        const code = Number(dec);
+        return code === 160 ? " " : String.fromCharCode(code);
       } catch {
         return "";
       }
@@ -117,7 +118,53 @@ export function decodeHtmlEntities(text: string): string {
  */
 export function stripHtml(html: string): string {
   if (!html) return "";
-  return html.replace(/<[^>]*>?/gm, "").replace(/\s+/g, " ").trim();
+  return html.replace(/<[^>]*>?/gm, "").replace(/&nbsp;|&#160;|\u00a0/gi, " ").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Convert HTML or entity-encoded text into clean plain text without &nbsp;
+ */
+export function toPlainText(input: string): string {
+  if (!input) return "";
+  return decodeHtmlEntities(stripHtml(input))
+    .replace(/&nbsp;|&#160;|\u00a0/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Truncate plain text cleanly at word boundary within maxLength
+ */
+export function truncateText(text: string, maxLength: number): string {
+  const clean = toPlainText(text);
+  if (clean.length <= maxLength) return clean;
+  const sliced = clean.slice(0, Math.max(0, maxLength - 3));
+  const lastSpace = sliced.lastIndexOf(" ");
+  const base = lastSpace > Math.floor(maxLength * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.trimEnd()}...`;
+}
+
+/**
+ * Format SEO meta title: headline + ' | McCannical Roofing' (drop suffix if over 60, cap at 60)
+ */
+export function formatMetaTitle(
+  headline: string,
+  suffix = " | McCannical Roofing",
+  maxLength = 60
+): string {
+  const clean = toPlainText(headline);
+  if (!clean) return "McCannical Roofing";
+  if ((clean + suffix).length <= maxLength) {
+    return `${clean}${suffix}`;
+  }
+  return truncateText(clean, maxLength);
+}
+
+/**
+ * Format SEO meta description: plain text, no &nbsp;, max 155 chars
+ */
+export function formatMetaDescription(text: string, maxLength = 155): string {
+  return truncateText(text, maxLength);
 }
 
 /**
@@ -185,10 +232,10 @@ export function formatWPPost(post: WPPost): FormattedPost {
     authorObj?.avatar_urls?.["24"];
 
   const rawTitle = post.title?.rendered || "";
-  const title = decodeHtmlEntities(rawTitle);
+  const title = toPlainText(rawTitle);
 
   const rawExcerpt = post.excerpt?.rendered || "";
-  const excerpt = decodeHtmlEntities(stripHtml(rawExcerpt));
+  const excerpt = toPlainText(rawExcerpt);
 
   const content = post.content?.rendered || "";
 

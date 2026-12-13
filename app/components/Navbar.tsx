@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, MapPin, Home, Info, Wrench, Map, Mail, Phone, ChevronDown, Building2, Layers, Shield, BookOpen } from "lucide-react";
+import { X, MapPin, Home, Info, Wrench, Map, Mail, Phone, ChevronDown, Building2, Layers, Shield, BookOpen, CloudLightning } from "lucide-react";
 
 const serviceSubLinks = [
     {
@@ -30,6 +30,12 @@ const serviceSubLinks = [
         href: "/services/professional-fencing",
         icon: Shield,
         desc: "Privacy, security & custom fencing",
+    },
+    {
+        label: "Hail Checker",
+        href: "/services/hail-checker",
+        icon: CloudLightning,
+        desc: "Free Central Texas hail history lookup",
     },
 ];
 

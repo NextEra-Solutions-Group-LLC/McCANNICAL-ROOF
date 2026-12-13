@@ -77,10 +77,10 @@ export default function Contact() {
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#65C142]/10 border border-[#65C142]/30 text-[#65C142] text-xs font-extrabold uppercase tracking-[0.25em] mb-4">
                             <Sparkles size={14} /> Get In Touch
                         </div>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
                             Let&apos;s Discuss Your <br />
                             <span className="text-[#65C142]">Next Project</span>
-                        </h2>
+                        </h1>
                         <p className="text-gray-400 text-sm sm:text-base mt-4 leading-relaxed">
                             Ready to upgrade your property with Austin&apos;s trusted experts? Reach out for a free inspection or consultation.
                         </p>

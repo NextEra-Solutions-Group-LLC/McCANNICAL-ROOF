@@ -1,24 +1,39 @@
 import type { Metadata } from "next";
-import { getAllPosts, type FormattedPost } from "@/lib/wordpress";
+import {
+  getAllPosts,
+  formatMetaTitle,
+  formatMetaDescription,
+  type FormattedPost,
+} from "@/lib/wordpress";
 import BlogListClient from "./BlogListClient";
 import fallbackBlogPosts from "../data/blog.json";
 
 export const revalidate = 60; // Revalidate at most every 60 seconds
 
+const BLOG_INDEX_TITLE = formatMetaTitle("Roofing Insights & Home Care Guides");
+const BLOG_INDEX_DESCRIPTION = formatMetaDescription(
+  "Expert advice, storm season tips, hail damage help, and guides straight from Austin & Cedar Park’s trusted roofing specialists."
+);
+
 export const metadata: Metadata = {
-  title: "Roofing Insights & Home Care Guides | McCannical Roofing Blog",
-  description:
-    "Expert advice, storm season tips, hail damage help, and guides straight from Austin & Cedar Park’s trusted roofing specialists.",
+  title: {
+    absolute: BLOG_INDEX_TITLE,
+  },
+  description: BLOG_INDEX_DESCRIPTION,
   alternates: {
     canonical: "/blog",
   },
   openGraph: {
-    title: "Roofing Insights & Home Care Guides | McCannical Roofing Blog",
-    description:
-      "Expert advice, storm season tips, hail damage help, and guides straight from Austin & Cedar Park’s trusted roofing specialists.",
+    title: BLOG_INDEX_TITLE,
+    description: BLOG_INDEX_DESCRIPTION,
     url: "https://www.mccannicalroofing.com/blog",
     siteName: "McCannical Roofing",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: BLOG_INDEX_TITLE,
+    description: BLOG_INDEX_DESCRIPTION,
   },
 };
 

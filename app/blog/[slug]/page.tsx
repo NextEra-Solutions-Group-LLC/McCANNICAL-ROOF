@@ -13,7 +13,13 @@ import {
   User,
   FolderOpen,
 } from "lucide-react";
-import { getPostBySlug, getAllPostSlugs, getAllPosts } from "@/lib/wordpress";
+import {
+  getPostBySlug,
+  getAllPostSlugs,
+  getAllPosts,
+  formatMetaTitle,
+  formatMetaDescription,
+} from "@/lib/wordpress";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -37,20 +43,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return {
-      title: "Blog Post Not Found | McCannical Roofing",
+      title: {
+        absolute: formatMetaTitle("Blog Post Not Found"),
+      },
     };
   }
 
+  const metaTitle = formatMetaTitle(post.title);
+  const metaDescription = formatMetaDescription(
+    post.excerpt || `Read ${post.title} on McCannical Roofing & Exteriors blog.`
+  );
+
   return {
-    title: `${post.title} | McCannical Roofing Blog`,
-    description:
-      post.excerpt || `Read ${post.title} on McCannical Roofing & Exteriors blog.`,
+    title: {
+      absolute: metaTitle,
+    },
+    description: metaDescription,
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       url: `https://www.mccannicalroofing.com/blog/${post.slug}`,
       siteName: "McCannical Roofing",
       type: "article",
@@ -66,8 +80,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       images: [post.featuredImage],
     },
   };

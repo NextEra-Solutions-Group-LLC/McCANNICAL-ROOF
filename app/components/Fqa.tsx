@@ -85,7 +85,7 @@ export default function Faq({ bgImage = "https://i.ibb.co/hJZgRNtg/image.png" }:
                 </motion.div>
 
                 {/* Heading */}
-                <motion.h1
+                <motion.h2
                     initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -93,7 +93,7 @@ export default function Faq({ bgImage = "https://i.ibb.co/hJZgRNtg/image.png" }:
                     className="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.1] tracking-tight mb-4 text-white"
                 >
                     Answers before the <em className="not-italic text-[#65C142]">next storm</em> hits
-                </motion.h1>
+                </motion.h2>
 
                 {/* Subtitle */}
                 <motion.p

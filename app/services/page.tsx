@@ -62,11 +62,11 @@ export default function Services() {
                         <p className="text-[#65C142] font-extrabold text-xs sm:text-sm tracking-[0.25em] uppercase mb-3">
                             01. Our Services
                         </p>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
                             Our Exclusive Roofing
                             <br />
                             <span className="text-[#65C142]">&amp; Exterior Services</span>
-                        </h2>
+                        </h1>
                     </motion.div>
 
                     <motion.div

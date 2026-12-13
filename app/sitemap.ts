@@ -2,8 +2,14 @@ import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/wordpress';
 import fallbackBlogPosts from './data/blog.json';
 
+const EXCLUDED_BLOG_SLUGS = new Set([
+  'welcome-mccannical',
+  'my-second-post',
+  'hello-world',
+]);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://mccannicalroofing.com';
+  const baseUrl = 'https://www.mccannicalroofing.com';
 
   let posts: Array<{ slug: string; date?: string }> = [];
   try {
@@ -19,11 +25,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   }
 
-  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date || Date.now()),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
+  const blogEntries: MetadataRoute.Sitemap = posts
+    .filter((post) => !EXCLUDED_BLOG_SLUGS.has(post.slug))
+    .map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.date || Date.now()),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+
+  const serviceSlugs = [
+    'residential-roofing',
+    'commercial-roofing',
+    'professional-gutters',
+    'professional-fencing',
+    'hail-checker',
+  ];
+
+  const serviceEntries: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
+    url: `${baseUrl}/services/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
   }));
 
   return [
@@ -45,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    ...serviceEntries,
     {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
