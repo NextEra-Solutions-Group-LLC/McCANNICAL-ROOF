@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "McCannical Roofing",
     images: [
       {
-        url: "/og-img.jpg",
+        url: "/og-img.png",
         width: 1200,
         height: 630,
         alt: "McCannical Roofing & Exteriors",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "McCannical Roofing | Austin & Central Texas",
     description: "Looking for McCannical Roofing in Austin & Central Texas? We are your premier full-service contractor for roofing, gutters, storm damage repair, and replacements.",
-    images: ["/og-img.jpg"],
+    images: ["/og-img.png"],
   },
 };
 
