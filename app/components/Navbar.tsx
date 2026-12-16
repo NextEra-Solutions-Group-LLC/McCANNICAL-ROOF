@@ -20,13 +20,13 @@ const serviceSubLinks = [
         desc: "Commercial systems & leak detection",
     },
     {
-        label: "Professional Gutters",
+        label: "Gutters",
         href: "/services/professional-gutters",
         icon: Layers,
         desc: "Custom gutters & foundation defense",
     },
     {
-        label: "Professional Fencing",
+        label: "Fencing",
         href: "/services/professional-fencing",
         icon: Shield,
         desc: "Privacy, security & custom fencing",

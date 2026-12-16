@@ -26,8 +26,7 @@ export default function ProfessionalFencingPage() {
                             <Shield size={14} /> Property Boundaries &amp; Security
                         </div>
                         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-                            Professional <br />
-                            <span className="text-[#65C142]">Fencing Solutions</span>
+                            <span className="">Fencing <span className="text-[#65C142]">Solutions</span></span>
                         </h1>
                         <p className="text-gray-300 text-base sm:text-lg mt-6 leading-relaxed">
                             Protecting, defining, and enhancing your property with durable wood, metal, and composite fence installations and repairs.
@@ -48,7 +47,7 @@ export default function ProfessionalFencingPage() {
                             <Layers size={18} /> Privacy &amp; Security
                         </div>
                         <h2 className="text-3xl sm:text-4xl font-black leading-tight text-white">
-                            Professional Fence Installation, <br />
+                            Fence Installation, <br />
                             <span className="text-[#65C142]">Repairs &amp; Replacement</span>
                         </h2>
                         <p className="text-gray-300 text-base leading-relaxed">

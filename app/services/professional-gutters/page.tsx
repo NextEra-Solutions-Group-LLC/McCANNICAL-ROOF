@@ -26,8 +26,8 @@ export default function ProfessionalGuttersPage() {
                             <Layers size={14} /> Exterior Protection Systems
                         </div>
                         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-                            Professional <br />
-                            <span className="text-[#65C142]">Gutter Solutions</span>
+                           
+                            <span className="">Gutter <span className="text-[#65C142]">Solutions</span></span>
                         </h1>
                         <p className="text-gray-300 text-base sm:text-lg mt-6 leading-relaxed">
                             Protecting foundations, siding, and landscaping with high-performance gutter installations, repairs, and custom drainage systems.
@@ -48,7 +48,7 @@ export default function ProfessionalGuttersPage() {
                             <Droplets size={18} /> Water Damage Prevention
                         </div>
                         <h2 className="text-3xl sm:text-4xl font-black leading-tight text-white">
-                            Professional Gutter Installation, <br />
+                            Gutter Installation, <br />
                             <span className="text-[#65C142]">Repairs &amp; Replacement</span>
                         </h2>
                         <p className="text-gray-300 text-base leading-relaxed">
